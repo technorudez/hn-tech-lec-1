@@ -229,3 +229,15 @@ shipping = [
 # print(a)
 #27.
 # static doubt
+#28.
+# a=0
+# for i in order_item:
+#     if i[1]==1:
+#         a=i[4]+a
+# print('vijay ke product quanity:',a)
+#29.
+#30. doubt
+# a=0
+# for i in order_item:
+#     if 
+
