@@ -38,6 +38,7 @@ customer_address = [
 [10,9, 'Home', '77 Rohini Sector 7', 'Delhi', 'Delhi', 110085],
 [11,10,'Home', '14 Malviya Nagar', 'Jaipur', 'Rajasthan', 302017],
 ]
+# lastv index customer id hai 1 mtlb vijay so ijay ne ord1,5,13 kiya hai
 order = [
 [1, 'ORD001', '2026-08-01', 80300, 'Delivered', 1],
 [2, 'ORD002', '2026-08-02', 11700, 'Delivered', 2],
@@ -56,7 +57,7 @@ order = [
 [15, 'ORD015', '2026-08-15', 29999, 'Delivered', 4]]
 
 order_item = [
-# ORD001 - Vijay
+# ORD001 - Vijay 3 item order kiya 1 4 5 product id hai 1 1 2 quantity hai
 [1, 1, 1, 65000, 1, 65000],
 [2, 1, 4, 8500, 1, 8500],
 [3, 1, 5, 3200, 2, 6400],
@@ -67,7 +68,7 @@ order_item = [
 [6, 3, 6, 29999, 1, 29999],
 # ORD004 - Radha
 [7, 4, 8, 69900, 1, 69900],
-# ORD005 - Vijay
+# ORD005 - Vijay ne firse order kiya
 [8, 5, 7, 18500, 1, 18500],
 [9, 5, 4, 8500, 1, 8500],
 # ORD006 - Amit
@@ -191,3 +192,40 @@ shipping = [
 #     if i[3]>a:
 #         a=i[3]
 # print(a)
+#9.
+#10.
+# a=0
+# for i in product:
+#    a= i[6]+a
+# print(a)
+#11.
+#12.
+#13.
+#14.
+#15.
+#16.
+#17.
+#18.
+#19.
+#20.
+#21.
+# a=0
+# for i in order:
+#     if i[5]==1:
+#         a=a+1
+# print(a)
+#22
+# for i in order:
+#     if i[5]==1:
+#         print(i[1])
+#23
+#24 doubt 
+#25 doubt
+#26.
+# a=0
+# for i  in order_item:
+#     if i[1]==1:
+#         a=a+1
+# print(a)
+#27.
+# static doubt
