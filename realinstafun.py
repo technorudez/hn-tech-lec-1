@@ -118,7 +118,7 @@ def userkrega():
                     remail()
             def rpass():
                 p = input('enter password: ')
-                global p 
+                global p
                 if re.match(ps, p):
                     return
                 else:
