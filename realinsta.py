@@ -9,8 +9,8 @@ dateog = r"\d{2}/\d{2}/\d{4}"
 #     uu = input(f"enter email of {label} ")
 #     for i in info[key1]:
 #         if uu == i[key2]:
-#             pp = input("enter password: ")
-#             if pp == i[key3]:
+            # pp = input("enter password: ")
+            # if pp == i[key3]:
                 
 
 info={
