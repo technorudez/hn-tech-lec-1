@@ -56,7 +56,7 @@ while True:
         uu = input("enter admin name: ")
         admin_found = False
         for i in info['admininfo']:
-            if uu == i['adname']:
+            if uu == i['ademail']:
                 admin_found = True
                 pp = input("enter password: ")
                 if pp == i['adpass']:

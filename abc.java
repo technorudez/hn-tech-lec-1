@@ -1,6 +1,7 @@
 class abc{
 public static void main(String arg[])
 {
-System.out.println("hello");
+    int i;
+    System.out.println(i);
 }
 }

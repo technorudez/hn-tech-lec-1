@@ -44,6 +44,7 @@ def email(label,key1,key2):
     uu = input(f"enter email of {label} ")
     for i in info[key1]:
         if uu == i[key2]:
+            print("Email valid")
             return uu
     else:
         print("wrong email enter again")
@@ -99,7 +100,7 @@ def adminkrega():
                 print('no users for approval')
                 adminkrega()
     choice1()
-    return
+    
 
 def userkrega():
     def choice2():
@@ -112,27 +113,115 @@ def userkrega():
                 en = input('enter email:')
                 if re.match(e, en):
                     print('email vaild')
-                    return
+                    return en
                 else:
                     print('invalid email ')
                     remail()
+            remail()
             def rpass():
                 p = input('enter password: ')
-                global p
                 if re.match(ps, p):
-                    return
+                    return p
                 else:
                     print('pass must contain 8 digits, symbols, and capital letters')      
                     rpass()
-            def cpass():
+            rpass()
+            def cpass(p):
                 pc = input('confirm password: ')
-                if p == pc:
+                if pc==p:
                     return
                 else:
                     print('password doesnt match')
-        
-    
-
+                    cpass(p)
+            cpass()
+            def rname():
+                name1 = input('enter name: ')
+                if re.match(nm, name1):
+                    return name1
+                else:
+                    print('enter valid name')     
+                    rname()
+            rname()
+            def rotp(en,pc,name1):
+                t = str(random.randint(1000, 9999))
+                print('generated otp:', t)
+                attempt = 5
+                def at(attempt):
+                    otp = input('enter otp: ')
+                    if otp == t:
+                        reg={'id':user_id,'email':en,'pass':pc,'name':name1,'stat':'pending'}
+                        reqSmaate=[]
+                        user_id += 1
+                        info['users'].append(reg)
+                        info['approveusers'].append(reg)
+                        info['reqS'].append(reqSmaate)
+                        info['reqA'].append(reqSmaate)
+                        print('details recorded successfully')
+                        print('account created successfully')
+                        print('wait until admin approves')
+                        return
+                    else:
+                        attempt = attempt - 1
+                        print('Invalid OTP. You have', attempt, 'attempts left')
+                        at(attempt)
+                        #timing wala baaki hai if attempt khatm
+            rotp()
+        elif oo == 2:
+            useremail=email('user','users','email')
+            for i in info['users']:
+                log=4
+                
+                if useremail== i['email']:
+                    if i['stat']=='approved':
+                        print('user approved')
+                        def attempt(log):
+                            if log>0:
+                                userpass=passw('users','pass')
+                                print("login success")
+                                print('dont forget you are id no',i['id'])
+                                def req():                                                                                                                                                                                                                                                 
+                                    print("\n1.Send Request \n2. accept request\n3. exit")
+                                    css = int(input("enter choice: "))
+                                    if css == 4:
+                                        return
+                                    elif css == 1:
+                                        for j in info['users']:
+                                            if j!=i:
+                                                print(j)
+                                                print("Send req to ID no", j['id'])
+                                        else:
+                                            print('you are id no.',i['id'])
+                                        send=int(input('enter choice'))
+                                        if send!=i:    
+                                            l={i['id'],i['name']}#id and name of 1
+                                            info['reqS'][i].append([send,0])#2 ka info 1 ke reqS mai dala
+                                            info['reqA'][send-1].append([l,0])#1 ka info reqA ke 2 mai dala
+                                        print('req sent to id no', send)   
+                                    #now mera send-1 index 2 hai or i 1 hai to manage                                     
+                                    elif css == 2:
+                                        print("Accept request feature selected")   #ab 2 ne login kiya
+                                        if len(info['reqA'][i])>0:
+                                            print('req sent by',info['reqA'][i])
+                                            g=int(input('want to accept?1.yes 2.no'))
+                                            if g==1:
+                                                print('req accepted, you are now friends')
+                                                info['reqA'][send-1].append([l,1])#1 ka data 2 mai append kiya
+                                                info['reqS'][i].append([send,1])
+                                            else:
+                                                print('request declined')
+                                        else:
+                                                    print('No pending requests.')
+                                req()
+                            else:
+                                print('invalid pass')
+                                log=log-1
+                                print('you have',log,'attempts left')
+                        attempt()
+                    else:
+                        print('status pending, wait until admin approves')   
+                else:
+                    print('no email found')       
+    choice2()
 # while True:
 #     print('\n1. Admin \n2. User \n3. Exit')
 #     x = int(input('enter choice: '))
@@ -151,7 +240,5 @@ def choose():
         passw('admininfo','adpass')
         adminkrega()
     elif x==2:
-        
-        
-    
+        userkrega()
 choose()       
